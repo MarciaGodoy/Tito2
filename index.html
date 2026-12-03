@@ -6,15 +6,11 @@
   <title>Rede Prato Solidário — Sua doação alimenta uma rede de solidariedade</title>
   <meta name="description" content="A Rede Prato Solidário aproxima pessoas, empresas e organizações sociais em Porto Alegre/RS e Londrina/PR para fortalecer iniciativas de solidariedade." />
 
-  <!-- Tipografia Moderna e Acessível -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
 
-  <!-- Leaflet CSS (Mapa Interativo) -->
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
-
-  <!-- Tailwind CSS via CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
@@ -44,11 +40,11 @@
     };
   </script>
 
-  <!-- Variáveis de Ambiente Públicas (Cole sua SUPABASE_ANON_KEY abaixo) -->
+  <!-- Cole sua chave pública (anon / publishable) do Supabase entre as aspas abaixo -->
   <script>
     window.__ENV__ = {
       SUPABASE_URL: "https://zlsundnlqznxhuagycoi.supabase.co",
-      SUPABASE_ANON_KEY: "sb_publishable_nQXnIlHsw2oX_hk1Nv42lg_YsT4bcIM" // COLE SUA CHAVE PÚBLICA (anon / publishable) AQUI
+      SUPABASE_ANON_KEY: "sb_publishable_nQXnIlHsw2oX_hk1Nv42lg_YsT4bcIM"
     };
   </script>
 
@@ -72,7 +68,6 @@
 </head>
 <body class="antialiased selection:bg-brand-lightGreen selection:text-brand-darkGreen">
 
-  <!-- FAIXA DE TRANSPARÊNCIA INSTITUCIONAL -->
   <div class="bg-brand-darkGreen text-white text-xs sm:text-sm py-2 px-4 text-center">
     <span class="inline-flex items-center gap-2 font-medium">
       <span class="w-2 h-2 rounded-full bg-brand-yellow animate-pulse"></span>
@@ -338,7 +333,7 @@
               Mapa de entidades participantes
             </h2>
             <p class="text-sm text-slate-600 mt-2 max-w-2xl">
-              Exibe as entidades com <code class="bg-slate-200/70 px-1.5 py-0.5 rounded text-xs">latitude</code> e <code class="bg-slate-200/70 px-1.5 py-0.5 rounded text-xs">longitude</code> cadastradas no Supabase. Marcadores verdes representam entidades reais; marcadores amarelos representam perfis de simulação.
+              Exibe as entidades cadastradas em Porto Alegre/RS e Londrina/PR. Marcadores verdes representam entidades reais; marcadores amarelos representam perfis de simulação.
             </p>
           </div>
 
@@ -377,7 +372,7 @@
         <div id="map-status-banner" class="mb-4 px-4 py-3 rounded-2xl bg-white border border-slate-200 text-xs sm:text-sm text-slate-700 flex flex-wrap items-center justify-between gap-2">
           <span id="map-status-text">Carregando coordenadas das entidades...</span>
           <span id="supabase-connection-badge" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-slate-100 text-slate-700 font-semibold text-xs">
-            Conectando...
+            Verificando Supabase...
           </span>
         </div>
 
@@ -642,14 +637,13 @@
     </div>
   </footer>
 
-  <!-- MODAL 1: PERFIL INDIVIDUAL DA ENTIDADE -->
+  <!-- MODAIS -->
   <div id="entity-profile-modal" class="fixed inset-0 z-50 hidden bg-slate-950/70 backdrop-blur-sm overflow-y-auto p-4 sm:p-6" role="dialog" aria-modal="true" aria-labelledby="profile-modal-title">
     <div class="max-w-3xl mx-auto bg-white rounded-3xl shadow-2xl overflow-hidden my-6 border border-slate-200">
       <div id="profile-modal-content"></div>
     </div>
   </div>
 
-  <!-- MODAL 2: INTENÇÃO DE DOAÇÃO -->
   <div id="donation-modal" class="fixed inset-0 z-50 hidden bg-slate-950/70 backdrop-blur-sm overflow-y-auto p-4 sm:p-6" role="dialog" aria-modal="true" aria-labelledby="donation-modal-title">
     <div class="max-w-xl mx-auto bg-white rounded-3xl shadow-2xl overflow-hidden my-6 border border-slate-200">
       <div class="bg-brand-darkGreen text-white px-6 py-5 flex items-center justify-between">
@@ -733,7 +727,6 @@
     </div>
   </div>
 
-  <!-- MODAL 3: INFORMAÇÕES INSTITUCIONAIS -->
   <div id="info-modal" class="fixed inset-0 z-50 hidden bg-slate-950/70 backdrop-blur-sm overflow-y-auto p-4 sm:p-6" role="dialog" aria-modal="true">
     <div class="max-w-lg mx-auto bg-white rounded-3xl shadow-2xl overflow-hidden my-10 border border-slate-200">
       <div class="bg-brand-green text-white px-6 py-4 flex items-center justify-between">
@@ -744,7 +737,6 @@
     </div>
   </div>
 
-  <!-- SCRIPTS -->
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
@@ -762,7 +754,6 @@
       }
     };
 
-    // Higieniza descrições públicas para impedir exposição de dados bancários (Banco / Agência / Conta)
     function sanitizePublicText(text) {
       if (!text) return "";
       const bankMarkers = ["banco", "agência", "agencia", "conta corrente", "conta poupança", "pix", "latitude:", "longitude:"];
@@ -786,7 +777,6 @@
       return null;
     }
 
-    // Registros oficiais espelhados do Supabase (preservando os 4 IDs, endereços, histórias e coordenadas exatas)
     const VERIFIED_ENTITIES_BASE = [
       {
         id: "49124bfd-ccab-4501-a1ef-bab4655822fa",
@@ -902,7 +892,6 @@
       }
     ];
 
-    // Perfis fictícios explicitamente marcados como DADOS FICTÍCIOS — SIMULAÇÃO
     const SIMULATION_ENTITIES = [
       {
         id: "sim-cozinha-comunitaria-poa",
@@ -1007,7 +996,6 @@
     let currentTab = "all";
     let mapInstance = null;
     let markersLayer = null;
-    let supabaseClient = null;
 
     const MODALITY_LABELS = {
       alimentos: "Alimentos / Doações Físicas",
@@ -1016,28 +1004,35 @@
       equipamentos: "Equipamentos"
     };
 
-    // 1. INTEGRAÇÃO SUPABASE (Colunas exatas do schema + sanitização pública)
-    async function initSupabase() {
+    async function syncEntitiesFromSupabase() {
       const badge = document.getElementById("supabase-connection-badge");
+      const key = (AppConfig.supabaseAnonKey || "").trim();
 
-      if (!AppConfig.supabaseAnonKey) {
+      if (!key) {
         badge.className = "inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-100 text-amber-900 font-bold text-xs";
-        badge.textContent = "Modo Apresentação (Anon Key pendente no código)";
+        badge.textContent = "Base Oficial Carregada (Chave pública não preenchida no código)";
         return;
       }
 
       try {
-        supabaseClient = window.supabase.createClient(AppConfig.supabaseUrl, AppConfig.supabaseAnonKey);
+        // Consulta REST direta ao endpoint /rest/v1/entities com filtros seguros
+        const url = `${AppConfig.supabaseUrl}/rest/v1/entities?select=id,municipality_id,legal_name,trade_name,description,history,mission,address,neighborhood,postal_code,institutional_phone,institutional_email,website,accepts_financial_donations,accepts_physical_donations,registration_status,public_profile_enabled,latitude,longitude&public_profile_enabled=eq.true`;
 
-        const { data, error } = await supabaseClient
-          .from("entities")
-          .select("id, municipality_id, legal_name, trade_name, description, history, mission, address, neighborhood, postal_code, institutional_phone, institutional_email, website, accepts_financial_donations, accepts_physical_donations, registration_status, public_profile_enabled, latitude, longitude")
-          .eq("public_profile_enabled", true);
+        const response = await fetch(url, {
+          headers: {
+            "apikey": key,
+            "Authorization": `Bearer ${key}`
+          }
+        });
 
-        if (error) throw error;
+        if (!response.ok) {
+          throw new Error(`HTTP ${response.status}`);
+        }
 
-        if (Array.isArray(data) && data.length > 0) {
-          data.forEach(remote => {
+        const rows = await response.json();
+
+        if (Array.isArray(rows) && rows.length > 0) {
+          rows.forEach(remote => {
             const lat = parseCoord(remote.latitude);
             const lng = parseCoord(remote.longitude);
             const cityLabel = AppConfig.municipalityMap[remote.municipality_id] || "Município cadastrado";
@@ -1108,11 +1103,11 @@
         }
 
         badge.className = "inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-brand-lightGreen text-brand-darkGreen font-bold text-xs";
-        badge.textContent = "Conectado ao Supabase (Leitura Pública)";
+        badge.textContent = "Sincronizado com Supabase (Leitura Pública)";
       } catch (err) {
-        console.warn("Aviso na consulta pública ao Supabase:", err.message || err);
+        console.warn("Sincronização Supabase:", err.message || err);
         badge.className = "inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-100 text-amber-900 font-bold text-xs";
-        badge.textContent = "Base Institucional Carregada (RLS/Rede em fallback)";
+        badge.textContent = `Base Oficial Ativa (${err.message || "verificar política RLS SELECT"})`;
       }
 
       renderEntities();
@@ -1120,7 +1115,6 @@
       populateDonationEntitySelect();
     }
 
-    // 2. MAPA INTERATIVO (Leaflet)
     function initMap() {
       mapInstance = L.map("entities-map", { scrollWheelZoom: false }).setView([-26.8, -51.2], 5);
 
@@ -1201,7 +1195,6 @@
       }
     }
 
-    // 3. CATÁLOGO E PERFIL INDIVIDUAL
     function renderEntities() {
       const grid = document.getElementById("entities-grid");
       const list = allEntities.filter(ent => {
@@ -1327,7 +1320,6 @@
       modal.classList.remove("hidden");
     }
 
-    // 4. CAMPANHAS DEMONSTRATIVAS
     function renderCampaigns() {
       const grid = document.getElementById("campaigns-grid");
       grid.innerHTML = DEMONSTRATIVE_CAMPAIGNS.map(camp => `
@@ -1369,7 +1361,6 @@
       `).join("");
     }
 
-    // 5. FLUXO DE INTENÇÃO DE DOAÇÃO
     function populateDonationEntitySelect() {
       const select = document.getElementById("donor-entity");
       select.innerHTML = allEntities.map(ent => `
@@ -1404,7 +1395,6 @@
       protocolBox.classList.remove("hidden");
     });
 
-    // 6. MODAIS INFORMATIVOS
     function openInterestModal(type) {
       const title = document.getElementById("info-modal-title");
       const body = document.getElementById("info-modal-body");
@@ -1477,7 +1467,7 @@
       renderCampaigns();
       populateDonationEntitySelect();
       initMap();
-      initSupabase();
+      syncEntitiesFromSupabase();
     });
   </script>
 </body>
