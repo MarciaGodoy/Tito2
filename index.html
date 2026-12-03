@@ -14,7 +14,7 @@
   <!-- Leaflet CSS (Mapa Interativo) -->
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
 
-  <!-- Tailwind CSS via CDN (Configurado com Identidade Institucional) -->
+  <!-- Tailwind CSS via CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
@@ -26,13 +26,13 @@
           },
           colors: {
             brand: {
-              green: '#15803d',      // Verde institucional principal
-              darkGreen: '#14532d',  // Verde escuro para contraste e títulos
-              lightGreen: '#dcfce7', // Verde suave para fundos e selos
-              mint: '#f0fdf4',       // Fundo claro institucional
-              yellow: '#eab308',     // Amarelo complementar
-              warmYellow: '#fef08a', // Amarelo suave
-              amberText: '#854d0e',  // Texto acessível sobre amarelo
+              green: '#15803d',
+              darkGreen: '#14532d',
+              lightGreen: '#dcfce7',
+              mint: '#f0fdf4',
+              yellow: '#eab308',
+              warmYellow: '#fef08a',
+              amberText: '#854d0e',
             }
           },
           borderRadius: {
@@ -44,11 +44,11 @@
     };
   </script>
 
-  <!-- Variáveis de Ambiente Públicas (Substituir no deploy Cloudflare Pages / Netlify) -->
+  <!-- Variáveis de Ambiente Públicas (Cole sua SUPABASE_ANON_KEY abaixo) -->
   <script>
     window.__ENV__ = {
       SUPABASE_URL: "https://zlsundnlqznxhuagycoi.supabase.co",
-      SUPABASE_ANON_KEY: "sb_publishable_nQXnIlHsw2oX_hk1Nv42lg_YsT4bcIM" // Insira aqui a SUPABASE_ANON_KEY pública (nunca service_role)
+      SUPABASE_ANON_KEY: "sb_publishable_nQXnIlHsw2oX_hk1Nv42lg_YsT4bcIM" // COLE SUA CHAVE PÚBLICA (anon / publishable) AQUI
     };
   </script>
 
@@ -61,14 +61,12 @@
     h1, h2, h3, h4, .font-display {
       font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
     }
-    /* Garantir que o mapa não sobreponha modais ou cabeçalho fixo */
     .leaflet-container {
       z-index: 10;
       font-family: 'Inter', sans-serif;
     }
-    /* Overlay legível sobre fotografias sem prejudicar leitura */
     .photo-scrim {
-      background: linear-gradient(180deg, rgba(20, 83, 45, 0.15) 0%, rgba(15, 23, 42, 0.72) 100%);
+      background: linear-gradient(180deg, rgba(20, 83, 45, 0.15) 0%, rgba(15, 23, 42, 0.75) 100%);
     }
   </style>
 </head>
@@ -86,10 +84,8 @@
   <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200/80 shadow-sm">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="flex items-center justify-between h-20">
-        <!-- Logotipo Rede Prato Solidário -->
         <a href="#inicio" class="flex items-center gap-3 group focus:outline-none focus:ring-2 focus:ring-brand-green rounded-xl p-1">
           <div class="w-11 h-11 rounded-2xl bg-brand-green flex items-center justify-center shadow-sm group-hover:bg-brand-darkGreen transition-colors">
-            <!-- SVG Logotipo Institucional (Prato + Conexão Solidária) -->
             <svg class="w-7 h-7 text-white" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
               <circle cx="18" cy="19" r="11" stroke="currentColor" stroke-width="2.4" />
               <circle cx="18" cy="19" r="6.5" stroke="#facc15" stroke-width="2" />
@@ -108,7 +104,6 @@
           </div>
         </a>
 
-        <!-- Menu Desktop -->
         <nav aria-label="Navegação principal" class="hidden lg:flex items-center gap-6 text-sm font-medium text-slate-700">
           <a href="#inicio" class="hover:text-brand-green transition-colors">Início</a>
           <a href="#conheca" class="hover:text-brand-green transition-colors">Conheça a Rede</a>
@@ -118,7 +113,6 @@
           <a href="#parceiros" class="hover:text-brand-green transition-colors">Seja parceiro</a>
         </nav>
 
-        <!-- Botões de Ação Desktop -->
         <div class="hidden sm:flex items-center gap-3">
           <a href="#participar" class="px-4 py-2.5 rounded-full text-sm font-semibold text-brand-darkGreen bg-brand-mint border border-brand-green/30 hover:bg-brand-lightGreen transition-colors">
             SOU UMA ENTIDADE
@@ -128,7 +122,6 @@
           </button>
         </div>
 
-        <!-- Botão Menu Mobile -->
         <button id="mobile-menu-btn" type="button" aria-expanded="false" aria-controls="mobile-menu" class="lg:hidden p-2.5 rounded-xl text-slate-700 hover:bg-slate-100 focus:outline-none focus:ring-2 focus:ring-brand-green">
           <span class="sr-only">Abrir menu</span>
           <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -138,7 +131,6 @@
       </div>
     </div>
 
-    <!-- Menu Mobile Responsivo -->
     <div id="mobile-menu" class="hidden lg:hidden bg-white border-t border-slate-200 px-4 pt-3 pb-6 space-y-2 shadow-lg">
       <a href="#inicio" class="block px-3 py-2.5 rounded-xl text-base font-medium text-slate-800 hover:bg-brand-mint">Início</a>
       <a href="#conheca" class="block px-3 py-2.5 rounded-xl text-base font-medium text-slate-800 hover:bg-brand-mint">Conheça a Rede</a>
@@ -158,11 +150,10 @@
   </header>
 
   <main>
-    <!-- B. PÁGINA INICIAL — APRESENTAÇÃO INSTITUCIONAL -->
+    <!-- B. PÁGINA INICIAL -->
     <section id="inicio" class="relative overflow-hidden bg-gradient-to-br from-brand-mint via-white to-amber-50/40 pt-10 pb-16 lg:pt-16 lg:pb-24">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-          <!-- Coluna de Texto Institucional (Contraste elevado sobre fundo claro) -->
           <div class="lg:col-span-7 space-y-6">
             <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-brand-lightGreen text-brand-darkGreen text-xs sm:text-sm font-semibold">
               <span>Porto Alegre/RS • Londrina/PR • Expansão em Rede</span>
@@ -176,14 +167,12 @@
               A Rede Prato Solidário aproxima pessoas, empresas e organizações sociais, criando conexões para fortalecer iniciativas de solidariedade.
             </p>
 
-            <!-- Slogan Oficial em Destaque -->
             <blockquote class="border-l-4 border-brand-yellow bg-white/90 px-5 py-3.5 rounded-r-2xl shadow-sm max-w-xl">
               <p class="font-display font-bold text-brand-darkGreen text-base sm:text-lg">
                 “Sua doação alimenta uma rede de solidariedade.”
               </p>
             </blockquote>
 
-            <!-- Botões Principais -->
             <div class="flex flex-wrap items-center gap-4 pt-2">
               <a href="#entidades" class="px-6 py-3.5 rounded-full font-bold text-white bg-brand-green hover:bg-brand-darkGreen shadow-md transition-all">
                 Conheça as entidades
@@ -194,7 +183,6 @@
             </div>
           </div>
 
-          <!-- Coluna Fotográfica (Tamanho médio, humana, sem obstruir texto) -->
           <div class="lg:col-span-5">
             <div class="relative rounded-3xl overflow-hidden shadow-xl border-4 border-white bg-slate-200 aspect-[4/3]">
               <img
@@ -217,7 +205,7 @@
       </div>
     </section>
 
-    <!-- CONHEÇA A REDE + REFERÊNCIAS TERRITORIAIS (PORTO ALEGRE E LONDRINA) -->
+    <!-- CONHEÇA A REDE + REFERÊNCIAS TERRITORIAIS -->
     <section id="conheca" class="py-16 bg-white border-y border-slate-200/70">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="max-w-3xl mb-12">
@@ -230,9 +218,7 @@
           </p>
         </div>
 
-        <!-- Fotografias Territoriais: Porto Alegre/RS e Londrina/PR -->
         <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
-          <!-- Card Territorial 1: Porto Alegre/RS -->
           <article class="rounded-3xl overflow-hidden bg-slate-50 border border-slate-200 shadow-sm flex flex-col">
             <div class="h-56 sm:h-64 overflow-hidden bg-slate-200">
               <img
@@ -258,7 +244,6 @@
             </div>
           </article>
 
-          <!-- Card Territorial 2: Londrina/PR -->
           <article class="rounded-3xl overflow-hidden bg-slate-50 border border-slate-200 shadow-sm flex flex-col">
             <div class="h-56 sm:h-64 overflow-hidden bg-slate-200">
               <img
@@ -287,7 +272,7 @@
       </div>
     </section>
 
-    <!-- C. INDICADORES DE IMPACTO (EXPLICITAMENTE IDENTIFICADOS COMO DEMONSTRAÇÃO) -->
+    <!-- C. INDICADORES DE IMPACTO -->
     <section aria-labelledby="titulo-indicadores" class="py-16 bg-brand-darkGreen text-white">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
@@ -353,11 +338,10 @@
               Mapa de entidades participantes
             </h2>
             <p class="text-sm text-slate-600 mt-2 max-w-2xl">
-              Exibe exclusivamente entidades que possuem <code class="bg-slate-200/70 px-1.5 py-0.5 rounded text-xs">latitude</code> e <code class="bg-slate-200/70 px-1.5 py-0.5 rounded text-xs">longitude</code> cadastradas no banco de dados. Nenhuma coordenada é estimada ou inventada.
+              Exibe as entidades com <code class="bg-slate-200/70 px-1.5 py-0.5 rounded text-xs">latitude</code> e <code class="bg-slate-200/70 px-1.5 py-0.5 rounded text-xs">longitude</code> cadastradas no Supabase. Marcadores verdes representam entidades reais; marcadores amarelos representam perfis de simulação.
             </p>
           </div>
 
-          <!-- Filtros do Mapa -->
           <div class="flex flex-wrap items-center gap-3">
             <div>
               <label for="filter-city" class="block text-xs font-semibold text-slate-600 mb-1">Município</label>
@@ -373,7 +357,7 @@
               <select id="filter-modality" class="rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-sm font-medium text-slate-800 focus:ring-2 focus:ring-brand-green focus:outline-none">
                 <option value="all">Todas as modalidades</option>
                 <option value="financeira">Apoio financeiro</option>
-                <option value="alimentos">Alimentos e refeições</option>
+                <option value="alimentos">Alimentos e doações físicas</option>
                 <option value="higiene">Higiene e limpeza</option>
                 <option value="equipamentos">Equipamentos</option>
               </select>
@@ -390,17 +374,15 @@
           </div>
         </div>
 
-        <!-- Status da Consulta Geográfica -->
         <div id="map-status-banner" class="mb-4 px-4 py-3 rounded-2xl bg-white border border-slate-200 text-xs sm:text-sm text-slate-700 flex flex-wrap items-center justify-between gap-2">
-          <span id="map-status-text">Verificando coordenadas cadastradas no Supabase...</span>
+          <span id="map-status-text">Carregando coordenadas das entidades...</span>
           <span id="supabase-connection-badge" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-slate-100 text-slate-700 font-semibold text-xs">
             Conectando...
           </span>
         </div>
 
-        <!-- Container do Mapa -->
         <div class="rounded-3xl overflow-hidden border-2 border-slate-200 shadow-md bg-white">
-          <div id="entities-map" class="w-full h-[420px] sm:h-[480px]" role="region" aria-label="Mapa interativo das entidades participantes"></div>
+          <div id="entities-map" class="w-full h-[440px] sm:h-[500px]" role="region" aria-label="Mapa interativo das entidades participantes"></div>
         </div>
       </div>
     </section>
@@ -432,10 +414,7 @@
           </div>
         </div>
 
-        <!-- Grid de Entidades -->
-        <div id="entities-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
-          <!-- Renderizado via JavaScript com dados do Supabase + fallback seguro -->
-        </div>
+        <div id="entities-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7"></div>
       </div>
     </section>
 
@@ -456,13 +435,11 @@
           </div>
         </div>
 
-        <div id="campaigns-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
-          <!-- Renderizado via JavaScript -->
-        </div>
+        <div id="campaigns-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7"></div>
       </div>
     </section>
 
-    <!-- H. COMO FUNCIONA (4 ETAPAS) -->
+    <!-- H. COMO FUNCIONA -->
     <section id="como-funciona" class="py-16 bg-white">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="text-center max-w-2xl mx-auto mb-12">
@@ -476,44 +453,32 @@
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          <!-- Etapa 1 -->
-          <div class="rounded-3xl bg-slate-50 border border-slate-200/90 p-6 relative">
-            <div class="w-12 h-12 rounded-2xl bg-brand-lightGreen text-brand-darkGreen flex items-center justify-center font-display font-extrabold text-lg mb-4">
-              1
-            </div>
+          <div class="rounded-3xl bg-slate-50 border border-slate-200/90 p-6">
+            <div class="w-12 h-12 rounded-2xl bg-brand-lightGreen text-brand-darkGreen flex items-center justify-center font-display font-extrabold text-lg mb-4">1</div>
             <h3 class="text-lg font-bold text-slate-900">Conheça as entidades e iniciativas sociais</h3>
             <p class="text-sm text-slate-600 mt-2 leading-relaxed">
               Explore o catálogo institucional, consulte localização no mapa e conheça o público atendido por cada organização.
             </p>
           </div>
 
-          <!-- Etapa 2 -->
-          <div class="rounded-3xl bg-slate-50 border border-slate-200/90 p-6 relative">
-            <div class="w-12 h-12 rounded-2xl bg-brand-lightGreen text-brand-darkGreen flex items-center justify-center font-display font-extrabold text-lg mb-4">
-              2
-            </div>
+          <div class="rounded-3xl bg-slate-50 border border-slate-200/90 p-6">
+            <div class="w-12 h-12 rounded-2xl bg-brand-lightGreen text-brand-darkGreen flex items-center justify-center font-display font-extrabold text-lg mb-4">2</div>
             <h3 class="text-lg font-bold text-slate-900">Escolha como deseja contribuir</h3>
             <p class="text-sm text-slate-600 mt-2 leading-relaxed">
               Selecione a entidade ou campanha e defina a modalidade de apoio: alimentos, refeições, itens de higiene, equipamentos ou apoio financeiro.
             </p>
           </div>
 
-          <!-- Etapa 3 -->
-          <div class="rounded-3xl bg-slate-50 border border-slate-200/90 p-6 relative">
-            <div class="w-12 h-12 rounded-2xl bg-brand-lightGreen text-brand-darkGreen flex items-center justify-center font-display font-extrabold text-lg mb-4">
-              3
-            </div>
+          <div class="rounded-3xl bg-slate-50 border border-slate-200/90 p-6">
+            <div class="w-12 h-12 rounded-2xl bg-brand-lightGreen text-brand-darkGreen flex items-center justify-center font-display font-extrabold text-lg mb-4">3</div>
             <h3 class="text-lg font-bold text-slate-900">Registre sua intenção de doação</h3>
             <p class="text-sm text-slate-600 mt-2 leading-relaxed">
               Preencha seus dados de identificação com consentimento LGPD e receba um protocolo único para acompanhamento.
             </p>
           </div>
 
-          <!-- Etapa 4 -->
-          <div class="rounded-3xl bg-slate-50 border border-slate-200/90 p-6 relative">
-            <div class="w-12 h-12 rounded-2xl bg-brand-yellow text-slate-950 flex items-center justify-center font-display font-extrabold text-lg mb-4">
-              4
-            </div>
+          <div class="rounded-3xl bg-slate-50 border border-slate-200/90 p-6">
+            <div class="w-12 h-12 rounded-2xl bg-brand-yellow text-slate-950 flex items-center justify-center font-display font-extrabold text-lg mb-4">4</div>
             <h3 class="text-lg font-bold text-slate-900">Acompanhe a confirmação e a prestação de informações</h3>
             <p class="text-sm text-slate-600 mt-2 leading-relaxed">
               A entidade recebe a intenção registrada, coordena a entrega ou repasse e atualiza os indicadores institucionais.
@@ -541,80 +506,52 @@
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          <!-- Apoiador Simulado 1 -->
           <div class="rounded-3xl bg-white border border-slate-200 p-6 shadow-sm flex flex-col justify-between">
             <div>
               <div class="flex items-center justify-between gap-2 mb-4">
-                <div class="w-12 h-12 rounded-2xl bg-emerald-100 text-brand-darkGreen flex items-center justify-center font-display font-extrabold text-sm">
-                  LOGO
-                </div>
-                <span class="px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-900 text-[10px] font-bold uppercase">
-                  Simulação
-                </span>
+                <div class="w-12 h-12 rounded-2xl bg-emerald-100 text-brand-darkGreen flex items-center justify-center font-display font-extrabold text-sm">LOGO</div>
+                <span class="px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-900 text-[10px] font-bold uppercase">Simulação</span>
               </div>
               <h3 class="font-bold text-slate-900">Instituto Sul Solidário (Exemplo)</h3>
               <p class="text-xs font-semibold text-brand-green mt-1">Categoria: Investimento Social Privado</p>
             </div>
-            <p class="text-xs text-slate-600 mt-4 pt-3 border-t border-slate-100">
-              <strong>Tipo de apoio:</strong> Apoio institucional e articulação comunitária.
-            </p>
+            <p class="text-xs text-slate-600 mt-4 pt-3 border-t border-slate-100"><strong>Tipo de apoio:</strong> Apoio institucional e articulação comunitária.</p>
           </div>
 
-          <!-- Apoiador Simulado 2 -->
           <div class="rounded-3xl bg-white border border-slate-200 p-6 shadow-sm flex flex-col justify-between">
             <div>
               <div class="flex items-center justify-between gap-2 mb-4">
-                <div class="w-12 h-12 rounded-2xl bg-amber-100 text-amber-900 flex items-center justify-center font-display font-extrabold text-sm">
-                  LOGO
-                </div>
-                <span class="px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-900 text-[10px] font-bold uppercase">
-                  Simulação
-                </span>
+                <div class="w-12 h-12 rounded-2xl bg-amber-100 text-amber-900 flex items-center justify-center font-display font-extrabold text-sm">LOGO</div>
+                <span class="px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-900 text-[10px] font-bold uppercase">Simulação</span>
               </div>
               <h3 class="font-bold text-slate-900">Cooperativa Agroalimentar Regional (Exemplo)</h3>
               <p class="text-xs font-semibold text-brand-green mt-1">Categoria: Segurança Alimentar</p>
             </div>
-            <p class="text-xs text-slate-600 mt-4 pt-3 border-t border-slate-100">
-              <strong>Tipo de apoio:</strong> Fornecimento recorrente de hortifrúti e insumos.
-            </p>
+            <p class="text-xs text-slate-600 mt-4 pt-3 border-t border-slate-100"><strong>Tipo de apoio:</strong> Fornecimento recorrente de hortifrúti e insumos.</p>
           </div>
 
-          <!-- Apoiador Simulado 3 -->
           <div class="rounded-3xl bg-white border border-slate-200 p-6 shadow-sm flex flex-col justify-between">
             <div>
               <div class="flex items-center justify-between gap-2 mb-4">
-                <div class="w-12 h-12 rounded-2xl bg-emerald-100 text-brand-darkGreen flex items-center justify-center font-display font-extrabold text-sm">
-                  LOGO
-                </div>
-                <span class="px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-900 text-[10px] font-bold uppercase">
-                  Simulação
-                </span>
+                <div class="w-12 h-12 rounded-2xl bg-emerald-100 text-brand-darkGreen flex items-center justify-center font-display font-extrabold text-sm">LOGO</div>
+                <span class="px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-900 text-[10px] font-bold uppercase">Simulação</span>
               </div>
               <h3 class="font-bold text-slate-900">Rede Logística Urbana (Exemplo)</h3>
               <p class="text-xs font-semibold text-brand-green mt-1">Categoria: Logística e Transporte</p>
             </div>
-            <p class="text-xs text-slate-600 mt-4 pt-3 border-t border-slate-100">
-              <strong>Tipo de apoio:</strong> Transporte solidário de cestas e equipamentos.
-            </p>
+            <p class="text-xs text-slate-600 mt-4 pt-3 border-t border-slate-100"><strong>Tipo de apoio:</strong> Transporte solidário de cestas e equipamentos.</p>
           </div>
 
-          <!-- Apoiador Simulado 4 -->
           <div class="rounded-3xl bg-white border border-slate-200 p-6 shadow-sm flex flex-col justify-between">
             <div>
               <div class="flex items-center justify-between gap-2 mb-4">
-                <div class="w-12 h-12 rounded-2xl bg-amber-100 text-amber-900 flex items-center justify-center font-display font-extrabold text-sm">
-                  LOGO
-                </div>
-                <span class="px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-900 text-[10px] font-bold uppercase">
-                  Simulação
-                </span>
+                <div class="w-12 h-12 rounded-2xl bg-amber-100 text-amber-900 flex items-center justify-center font-display font-extrabold text-sm">LOGO</div>
+                <span class="px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-900 text-[10px] font-bold uppercase">Simulação</span>
               </div>
               <h3 class="font-bold text-slate-900">Núcleo de Inovação Cívica (Exemplo)</h3>
               <p class="text-xs font-semibold text-brand-green mt-1">Categoria: Tecnologia e Governança</p>
             </div>
-            <p class="text-xs text-slate-600 mt-4 pt-3 border-t border-slate-100">
-              <strong>Tipo de apoio:</strong> Infraestrutura digital e transparência de dados.
-            </p>
+            <p class="text-xs text-slate-600 mt-4 pt-3 border-t border-slate-100"><strong>Tipo de apoio:</strong> Infraestrutura digital e transparência de dados.</p>
           </div>
         </div>
       </div>
@@ -649,7 +586,6 @@
   <footer class="bg-slate-950 text-slate-300 pt-14 pb-10">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 pb-10 border-b border-slate-800">
-        <!-- Coluna 1: Logotipo e Slogan -->
         <div class="lg:col-span-2 space-y-4">
           <div class="flex items-center gap-3">
             <div class="w-10 h-10 rounded-xl bg-brand-green flex items-center justify-center">
@@ -669,7 +605,6 @@
           </p>
         </div>
 
-        <!-- Coluna 2: Navegação e Governança -->
         <div class="space-y-3">
           <h3 class="font-display font-bold text-white text-sm uppercase tracking-wider">Navegação</h3>
           <ul class="space-y-2 text-sm">
@@ -681,7 +616,6 @@
           </ul>
         </div>
 
-        <!-- Coluna 3: Contato e Documentos Legais -->
         <div class="space-y-3">
           <h3 class="font-display font-bold text-white text-sm uppercase tracking-wider">Institucional e Contato</h3>
           <ul class="space-y-2 text-sm text-slate-400">
@@ -708,16 +642,14 @@
     </div>
   </footer>
 
-  <!-- MODAL 1: PERFIL INDIVIDUAL DA ENTIDADE (Seção F) -->
+  <!-- MODAL 1: PERFIL INDIVIDUAL DA ENTIDADE -->
   <div id="entity-profile-modal" class="fixed inset-0 z-50 hidden bg-slate-950/70 backdrop-blur-sm overflow-y-auto p-4 sm:p-6" role="dialog" aria-modal="true" aria-labelledby="profile-modal-title">
     <div class="max-w-3xl mx-auto bg-white rounded-3xl shadow-2xl overflow-hidden my-6 border border-slate-200">
-      <div id="profile-modal-content">
-        <!-- Preenchido dinamicamente -->
-      </div>
+      <div id="profile-modal-content"></div>
     </div>
   </div>
 
-  <!-- MODAL 2: INTENÇÃO DE DOAÇÃO (Fluxo preparado para RPC create_donation_intention) -->
+  <!-- MODAL 2: INTENÇÃO DE DOAÇÃO -->
   <div id="donation-modal" class="fixed inset-0 z-50 hidden bg-slate-950/70 backdrop-blur-sm overflow-y-auto p-4 sm:p-6" role="dialog" aria-modal="true" aria-labelledby="donation-modal-title">
     <div class="max-w-xl mx-auto bg-white rounded-3xl shadow-2xl overflow-hidden my-6 border border-slate-200">
       <div class="bg-brand-darkGreen text-white px-6 py-5 flex items-center justify-between">
@@ -727,9 +659,7 @@
           </span>
           <h3 id="donation-modal-title" class="text-xl font-extrabold mt-1">Registrar Intenção de Doação</h3>
         </div>
-        <button type="button" onclick="closeModal('donation-modal')" class="p-2 rounded-xl text-white/80 hover:text-white hover:bg-white/10 cursor-pointer" aria-label="Fechar">
-          ✕
-        </button>
+        <button type="button" onclick="closeModal('donation-modal')" class="p-2 rounded-xl text-white/80 hover:text-white hover:bg-white/10 cursor-pointer" aria-label="Fechar">✕</button>
       </div>
 
       <form id="donation-form" class="p-6 space-y-4">
@@ -737,15 +667,11 @@
           <strong>Operação Demonstrativa:</strong> Este formulário prepara os dados no padrão da função <code class="font-mono">create_donation_intention</code> do Supabase. Nenhuma transação financeira real é processada nesta etapa de apresentação e nenhum dado bancário é exibido.
         </div>
 
-        <!-- 1. Seleção da entidade -->
         <div>
           <label for="donor-entity" class="block text-xs font-bold text-slate-700 uppercase mb-1">1. Entidade beneficiada *</label>
-          <select id="donor-entity" required class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm bg-white focus:ring-2 focus:ring-brand-green focus:outline-none">
-            <!-- Opções preenchidas via JS -->
-          </select>
+          <select id="donor-entity" required class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm bg-white focus:ring-2 focus:ring-brand-green focus:outline-none"></select>
         </div>
 
-        <!-- 2 e 3. Identificação do doador -->
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div class="sm:col-span-2">
             <label for="donor-name" class="block text-xs font-bold text-slate-700 uppercase mb-1">2. Nome completo ou Razão Social *</label>
@@ -768,12 +694,11 @@
           </div>
         </div>
 
-        <!-- 4 e 5. Modalidade e Valor -->
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
             <label for="donor-modality" class="block text-xs font-bold text-slate-700 uppercase mb-1">4. Modalidade de doação *</label>
             <select id="donor-modality" required class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm bg-white focus:ring-2 focus:ring-brand-green focus:outline-none">
-              <option value="alimentos">Alimentos / Cestas Básicas</option>
+              <option value="alimentos">Alimentos / Doações Físicas</option>
               <option value="refeicoes">Refeições Prontas / Insumos</option>
               <option value="financeira">Apoio Financeiro</option>
               <option value="higiene">Materiais de Higiene e Limpeza</option>
@@ -787,7 +712,6 @@
           </div>
         </div>
 
-        <!-- 6. Consentimento LGPD -->
         <div class="flex items-start gap-2.5 pt-1">
           <input id="donor-consent" type="checkbox" required class="mt-1 rounded border-slate-300 text-brand-green focus:ring-brand-green" />
           <label for="donor-consent" class="text-xs text-slate-600 leading-relaxed">
@@ -795,7 +719,6 @@
           </label>
         </div>
 
-        <!-- Resultado / Protocolo (Etapa 7) -->
         <div id="donation-protocol-box" class="hidden p-4 rounded-2xl bg-brand-mint border border-brand-green/40 text-sm text-brand-darkGreen space-y-1"></div>
 
         <div class="flex items-center justify-end gap-3 pt-2 border-t border-slate-100">
@@ -810,7 +733,7 @@
     </div>
   </div>
 
-  <!-- MODAL 3: CADASTRO DE ENTIDADE / PARCEIRO OU DOCUMENTOS LEGAIS -->
+  <!-- MODAL 3: INFORMAÇÕES INSTITUCIONAIS -->
   <div id="info-modal" class="fixed inset-0 z-50 hidden bg-slate-950/70 backdrop-blur-sm overflow-y-auto p-4 sm:p-6" role="dialog" aria-modal="true">
     <div class="max-w-lg mx-auto bg-white rounded-3xl shadow-2xl overflow-hidden my-10 border border-slate-200">
       <div class="bg-brand-green text-white px-6 py-4 flex items-center justify-between">
@@ -821,123 +744,165 @@
     </div>
   </div>
 
-  <!-- SCRIPTS: Leaflet + Supabase JS + Arquitetura Modular do Portal -->
+  <!-- SCRIPTS -->
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
   <script>
-    /**
-     * ARQUITETURA MODULAR — REDE PRATO SOLIDÁRIO
-     * Módulos organizados para evolução futura sem reconstrução:
-     * 1. Config & SupabaseClient (leitura pública segura, sem service_role)
-     * 2. DomainData (separação rigorosa entre entidades reais e dados de simulação)
-     * 3. MapModule (Leaflet com validação estrita de latitude/longitude)
-     * 4. CatalogModule (Catálogo e Perfil Individual das Entidades)
-     * 5. CampaignsModule (Campanhas Demonstrativas)
-     * 6. DonationFlowModule (Preparado para RPC create_donation_intention)
-     */
-
     const AppConfig = {
       supabaseUrl: window.__ENV__?.SUPABASE_URL || "https://zlsundnlqznxhuagycoi.supabase.co",
       supabaseAnonKey: window.__ENV__?.SUPABASE_ANON_KEY || "",
+      municipalityMap: {
+        1: "Porto Alegre/RS",
+        2: "Londrina/PR"
+      },
       cityCenters: {
-        "Porto Alegre/RS": [-30.0346, -51.2177],
-        "Londrina/PR": [-23.3045, -51.1696]
+        "Porto Alegre/RS": [-30.055, -51.215],
+        "Londrina/PR": [-23.318, -51.155]
       }
     };
 
-    // Entidades reais já cadastradas no escopo do projeto.
-    // NOTA DE INTEGRIDADE: Coordenadas não são inventadas localmente; caso o Supabase retorne
-    // latitude e longitude válidas para estes registros, o mapa os posiciona automaticamente.
+    // Higieniza descrições públicas para impedir exposição de dados bancários (Banco / Agência / Conta)
+    function sanitizePublicText(text) {
+      if (!text) return "";
+      const bankMarkers = ["banco", "agência", "agencia", "conta corrente", "conta poupança", "pix", "latitude:", "longitude:"];
+      return text
+        .split("\n")
+        .filter(line => {
+          const clean = line.trim().toLowerCase();
+          if (!clean) return false;
+          return !bankMarkers.some(marker => clean.startsWith(marker) || clean.includes("banco do brasil") || /^\d{4}-\d$/.test(clean));
+        })
+        .join(" ")
+        .trim();
+    }
+
+    function parseCoord(val) {
+      if (typeof val === "number") return Number.isFinite(val) ? val : null;
+      if (typeof val === "string" && val.trim() !== "") {
+        const normalized = Number(val.trim().replace(",", "."));
+        return Number.isFinite(normalized) ? normalized : null;
+      }
+      return null;
+    }
+
+    // Registros oficiais espelhados do Supabase (preservando os 4 IDs, endereços, histórias e coordenadas exatas)
     const VERIFIED_ENTITIES_BASE = [
       {
-        id: "real-angolanos-poa",
+        id: "49124bfd-ccab-4501-a1ef-bab4655822fa",
+        municipality_id: 2,
         isSimulation: false,
-        legal_name: "Associação dos Angolanos",
-        trade_name: "Associação dos Angolanos — Porto Alegre/RS",
-        city: "Porto Alegre/RS",
-        address: "Porto Alegre, Rio Grande do Sul (Endereço detalhado conforme cadastro institucional)",
-        latitude: null,
-        longitude: null,
+        legal_name: "LAR ANÁLIA FRANCO DE LONDRINA",
+        trade_name: "Lar Anália Franco de Londrina",
+        city: "Londrina/PR",
+        address: "Av. Anália Franco, 33 — Jd. Aeroporto, Londrina/PR",
+        neighborhood: "Jardim Aeroporto",
+        postal_code: "86089-050",
+        website: "https://laranaliafrancolondrina.org.br/",
+        institutional_phone: null,
+        institutional_email: null,
+        latitude: -23.322171,
+        longitude: -51.139678,
         registration_status: "approved",
         public_profile_enabled: true,
         accepts_financial_donations: true,
-        modalities: ["alimentos", "higiene", "financeira"],
-        photo: "https://www.santos.sp.gov.br/static/files_www/styles/newspagemodal/public/field/image/abrigo1.jpg",
-        summary: "Organização comunitária dedicada ao acolhimento, integração social e segurança alimentar de famílias migrantes e refugiadas em Porto Alegre.",
-        history: "Criada pela comunidade angolana no Rio Grande do Sul para promover redes de apoio mútuo, orientação documental, integração cultural e assistência alimentar emergencial.",
-        mission: "Fortalecer a autonomia, a dignidade e a segurança alimentar de famílias migrantes e em situação de vulnerabilidade social.",
-        audience: "Famílias migrantes, estudantes e pessoas em situação de vulnerabilidade socioeconômica em Porto Alegre/RS.",
-        indicators: "Atendimento comunitário contínuo articulado junto à rede socioassistencial local.",
-        needs: ["Cestas básicas", "Alimentos não perecíveis", "Itens de higiene pessoal e limpeza"]
-      },
-      {
-        id: "real-spaan-poa",
-        isSimulation: false,
-        legal_name: "SPAAN — Sociedade Porto-Alegrense de Auxílio aos Necessitados",
-        trade_name: "SPAAN — Sociedade Porto-Alegrense de Auxílio aos Necessitados",
-        city: "Porto Alegre/RS",
-        address: "Porto Alegre, Rio Grande do Sul (Endereço detalhado conforme cadastro institucional)",
-        latitude: null,
-        longitude: null,
-        registration_status: "approved",
-        public_profile_enabled: true,
-        accepts_financial_donations: true,
+        accepts_physical_donations: true,
         modalities: ["alimentos", "higiene", "equipamentos", "financeira"],
-        photo: "https://blog.noblesse.com.br/wp-content/uploads/2023/10/DJI_0134-scaled.jpg",
-        summary: "Instituição tradicional de Porto Alegre dedicada ao acolhimento institucional, cuidado integral e qualidade de vida de pessoas idosas.",
-        history: "Com décadas de atuação na capital gaúcha, a SPAAN é referência no atendimento de longa permanência para idosos em situação de vulnerabilidade social.",
-        mission: "Oferecer moradia, alimentação nutritiva, cuidados de saúde e convivência digna às pessoas idosas atendidas.",
-        audience: "Pessoas idosas em situação de vulnerabilidade social e familiar em Porto Alegre/RS.",
-        indicators: "Refeições diárias balanceadas e acompanhamento multiprofissional permanente.",
-        needs: ["Gêneros alimentícios", "Fraldas geriátricas e itens de higiene", "Equipamentos de apoio ao cuidado"]
+        photo: "https://imagens.tecimob.com.br/media/f55ff559-b6ab-4ccd-bba7-bb95665cb8bd/sites/posts/1200x900/outside/868b61ee-669a-4a2a-a436-ee803f42c2a31689271117JObw.jpg",
+        summary: "O Lar Anália Franco atende crianças na educação infantil e prepara uma escola de contraturno para crianças e adolescentes de 6 a 15 anos. O atendimento que a instituição presta hoje é laico.",
+        history: "Fundada em 1953 em homenagem a Anália Franco (1853–1919). Inauguração da sede em 1963, início do Bazar Beneficente em 1968, criação do Centro de Educação Infantil em 2002, Medalha Ouro Verde em 2016 e inauguração da sala de informática da Escola de Contraturno em 2026.",
+        mission: "Atendimento educacional e socioassistencial laico para crianças na educação infantil e contraturno de 6 a 15 anos.",
+        audience: "Crianças na educação infantil e crianças e adolescentes de 6 a 15 anos em Londrina/PR.",
+        indicators: "Atendimento contínuo na Educação Infantil (convênio SME Londrina) e Escola de Contraturno.",
+        needs: ["Doações financeiras e físicas conforme cadastro institucional"]
       },
       {
-        id: "real-pao-dos-pobres-poa",
+        id: "b0d5b539-e3d5-4b0c-ad1d-b1f218392c06",
+        municipality_id: 1,
         isSimulation: false,
         legal_name: "Fundação O Pão dos Pobres Santo Antônio",
         trade_name: "Fundação O Pão dos Pobres Santo Antônio",
         city: "Porto Alegre/RS",
-        address: "Porto Alegre, Rio Grande do Sul (Endereço detalhado conforme cadastro institucional)",
-        latitude: null,
-        longitude: null,
+        address: "R. da República, 801 – Cidade Baixa, Porto Alegre – RS",
+        neighborhood: "Cidade Baixa",
+        postal_code: null,
+        website: "https://www.paodospobres.org.br/",
+        institutional_phone: "(51) 3433-6900",
+        institutional_email: "paodospobres@paodospobres.com.br",
+        latitude: -30.040831,
+        longitude: -51.228004,
         registration_status: "approved",
         public_profile_enabled: true,
         accepts_financial_donations: true,
+        accepts_physical_donations: true,
         modalities: ["alimentos", "equipamentos", "financeira"],
         photo: "https://www.santos.sp.gov.br/static/files_www/styles/newspagemodal/public/field/image/abrigo1.jpg",
-        summary: "Instituição centenária de Porto Alegre voltada à proteção social, educação profissional e garantia alimentar de crianças, adolescentes e jovens.",
-        history: "Fundada em 1895 em Porto Alegre, desenvolve programas de acolhimento institucional, aprendizagem profissional e fortalecimento de vínculos familiares.",
-        mission: "Promover o desenvolvimento integral e a inclusão produtiva de crianças, adolescentes e jovens em vulnerabilidade.",
-        audience: "Crianças, adolescentes e jovens em situação de risco ou vulnerabilidade social em Porto Alegre/RS.",
-        indicators: "Atendimento educacional, socioassistencial e alimentação diária aos educandos.",
-        needs: ["Insumos para alimentação coletiva", "Equipamentos para oficinas e cozinha", "Apoio financeiro institucional"]
+        summary: "Instituição filantrópica que atende crianças, adolescentes e jovens em situação de vulnerabilidade social por meio de projetos socioeducativos e apoio assistencial. A instituição serve cerca de 57 mil refeições mensalmente.",
+        history: "Criada em 1895, foi idealizada para acolher as famílias da Revolução Federalista, e, mais adiante, tornou-se um orfanato, evoluindo para projetos socioeducativos e acolhimento.",
+        mission: "Atender crianças, adolescentes e jovens em situação de vulnerabilidade social por meio de projetos socioeducativos e apoio assistencial.",
+        audience: "Crianças, adolescentes e jovens em situação de vulnerabilidade social em Porto Alegre/RS.",
+        indicators: "Cerca de 57 mil refeições servidas mensalmente.",
+        needs: ["Doações financeiras e físicas conforme cadastro institucional"]
       },
       {
-        id: "real-lar-analia-franco-londrina",
+        id: "ce3dfda9-578f-4d74-a8a1-590ee7124e64",
+        municipality_id: 1,
         isSimulation: false,
-        legal_name: "Lar Anália Franco",
-        trade_name: "Lar Anália Franco — Londrina/PR",
-        city: "Londrina/PR",
-        address: "Londrina, Paraná (Endereço detalhado conforme cadastro institucional)",
-        latitude: null,
-        longitude: null,
+        legal_name: "SPAAN - Sociedade Porto-Alegrense de Auxílio aos Necessitados",
+        trade_name: "SPAAN - Sociedade Porto-Alegrense de Auxílio aos Necessitados",
+        city: "Porto Alegre/RS",
+        address: "R. Frederico Etzberger, 635 – Nonoai, Porto Alegre – RS",
+        neighborhood: "Nonoai",
+        postal_code: null,
+        website: "https://spaan.org.br/",
+        institutional_phone: "(51) 3247-7400",
+        institutional_email: null,
+        latitude: -30.089180,
+        longitude: -51.216430,
         registration_status: "approved",
         public_profile_enabled: true,
         accepts_financial_donations: true,
+        accepts_physical_donations: true,
         modalities: ["alimentos", "higiene", "equipamentos", "financeira"],
-        photo: "https://imagens.tecimob.com.br/media/f55ff559-b6ab-4ccd-bba7-bb95665cb8bd/sites/posts/1200x900/outside/868b61ee-669a-4a2a-a436-ee803f42c2a31689271117JObw.jpg",
-        summary: "Organização assistencial de Londrina/PR dedicada ao acolhimento, proteção e desenvolvimento integral de crianças e adolescentes.",
-        history: "Referência histórica no cuidado infantil e juvenil em Londrina, oferecendo ambiente acolhedor, alimentação saudável e acompanhamento socioeducativo.",
-        mission: "Assegurar proteção integral, afeto, nutrição e oportunidades de desenvolvimento a crianças e adolescentes.",
-        audience: "Crianças e adolescentes acolhidos e famílias acompanhadas no município de Londrina/PR.",
-        indicators: "Atendimento contínuo com alimentação completa e suporte pedagógico.",
-        needs: ["Alimentos e hortifrúti", "Produtos de limpeza e higiene", "Apoio à manutenção e equipamentos"]
+        photo: "https://blog.noblesse.com.br/wp-content/uploads/2023/10/DJI_0134-scaled.jpg",
+        summary: "Instituição socioassistencial que desenvolve ações de apoio a pessoas em vulnerabilidade e recebe doações de alimentos e itens básicos. Instituição de Longa Permanência de Idosos – ILPIs que abriga e acolhe pessoas idosas.",
+        history: "Foi fundada pelo Rotary em 1931.",
+        mission: "Abrigar e acolher pessoas idosas como Instituição de Longa Permanência de Idosos (ILPI) e apoiar pessoas em vulnerabilidade.",
+        audience: "Pessoas idosas acolhidas em longa permanência em Porto Alegre/RS.",
+        indicators: "Acolhimento institucional contínuo de pessoas idosas.",
+        needs: ["Doações de alimentos, itens básicos e apoio financeiro"]
+      },
+      {
+        id: "f48108f9-7132-49d2-9de8-3e0d421481cb",
+        municipality_id: 1,
+        isSimulation: false,
+        legal_name: "Associação dos Angolanos",
+        trade_name: "Associação dos Angolanos",
+        city: "Porto Alegre/RS",
+        address: "R. Sd. José da Silva, 526 — Agronomia, Porto Alegre – RS",
+        neighborhood: "Agronomia",
+        postal_code: "91530-630",
+        website: "https://www.associacaodosangolanos.ong.br/contato",
+        institutional_phone: "(51) 98941-3705",
+        institutional_email: null,
+        latitude: -30.067121,
+        longitude: -51.191171,
+        registration_status: "approved",
+        public_profile_enabled: true,
+        accepts_financial_donations: true,
+        accepts_physical_donations: true,
+        modalities: ["alimentos", "higiene", "financeira"],
+        photo: "https://www.santos.sp.gov.br/static/files_www/styles/newspagemodal/public/field/image/abrigo1.jpg",
+        summary: "Realiza ações de apoio a imigrantes em Porto Alegre, incluindo campanhas de arrecadação e distribuição de alimentos não perecíveis.",
+        history: "Organização comunitária com atuação na capital gaúcha voltada ao suporte social e alimentar de imigrantes.",
+        mission: "Apoiar imigrantes em Porto Alegre por meio de arrecadação e distribuição de alimentos não perecíveis e assistência comunitária.",
+        audience: "Imigrantes e famílias em vulnerabilidade em Porto Alegre/RS.",
+        indicators: "Campanhas periódicas de arrecadação e distribuição de alimentos não perecíveis.",
+        needs: ["Alimentos não perecíveis e apoio financeiro"]
       }
     ];
 
     // Perfis fictícios explicitamente marcados como DADOS FICTÍCIOS — SIMULAÇÃO
-    // Apenas para demonstrar o funcionamento de marcadores no mapa e filtros quando coordenadas reais ainda não estiverem públicas
     const SIMULATION_ENTITIES = [
       {
         id: "sim-cozinha-comunitaria-poa",
@@ -946,11 +911,12 @@
         trade_name: "Cozinha Comunitária Horizonte",
         city: "Porto Alegre/RS",
         address: "Registro fictício para demonstração territorial — Porto Alegre/RS",
-        latitude: -30.0485,
-        longitude: -51.2288,
+        latitude: -30.0315,
+        longitude: -51.2190,
         registration_status: "simulation",
         public_profile_enabled: true,
         accepts_financial_donations: true,
+        accepts_physical_donations: true,
         modalities: ["alimentos", "higiene", "financeira"],
         photo: "https://www.santos.sp.gov.br/static/files_www/styles/newspagemodal/public/field/image/abrigo1.jpg",
         summary: "DADOS FICTÍCIOS — SIMULAÇÃO. Perfil ilustrativo para demonstrar a exibição de cozinhas solidárias no catálogo e no mapa interativo.",
@@ -967,11 +933,12 @@
         trade_name: "Núcleo Solidário Norte",
         city: "Londrina/PR",
         address: "Registro fictício para demonstração territorial — Londrina/PR",
-        latitude: -23.3180,
-        longitude: -51.1780,
+        latitude: -23.3095,
+        longitude: -51.1685,
         registration_status: "simulation",
         public_profile_enabled: true,
         accepts_financial_donations: true,
+        accepts_physical_donations: true,
         modalities: ["alimentos", "equipamentos"],
         photo: "https://imagens.tecimob.com.br/media/f55ff559-b6ab-4ccd-bba7-bb95665cb8bd/sites/posts/1200x900/outside/868b61ee-669a-4a2a-a436-ee803f42c2a31689271117JObw.jpg",
         summary: "DADOS FICTÍCIOS — SIMULAÇÃO. Perfil ilustrativo para demonstrar a expansão da Rede Prato Solidário em Londrina/PR.",
@@ -983,7 +950,6 @@
       }
     ];
 
-    // Campanhas demonstrativas (Seção G)
     const DEMONSTRATIVE_CAMPAIGNS = [
       {
         category: "Campanha de alimentos",
@@ -1017,7 +983,7 @@
       },
       {
         category: "Apoio financeiro",
-        entity: "SPAAN — Sociedade Porto-Alegrense de Auxílio aos Necessitados",
+        entity: "SPAAN - Sociedade Porto-Alegrense de Auxílio aos Necessitados",
         objective: "Custeio contínuo de dieta nutricional especializada para idosos",
         description: "Contribuições financeiras destinadas à compra de suplementos alimentares e insumos perecíveis frescos.",
         need: "Apoio recorrente ou pontual",
@@ -1027,7 +993,7 @@
       },
       {
         category: "Materiais de higiene e limpeza",
-        entity: "Lar Anália Franco — Londrina/PR",
+        entity: "Lar Anália Franco de Londrina — Londrina/PR",
         objective: "Abastecimento trimestral de itens de higiene pessoal e sanitização",
         description: "Arrecadação de sabonetes, creme dental, detergentes e desinfetantes para manutenção dos espaços de acolhimento.",
         need: "Kits de higiene infantil/juvenil e limpeza",
@@ -1044,68 +1010,95 @@
     let supabaseClient = null;
 
     const MODALITY_LABELS = {
-      alimentos: "Alimentos e Refeições",
+      alimentos: "Alimentos / Doações Físicas",
       financeira: "Apoio Financeiro",
       higiene: "Higiene e Limpeza",
       equipamentos: "Equipamentos"
     };
 
-    // 1. INICIALIZAÇÃO DO SUPABASE (Somente leitura pública segura)
+    // 1. INTEGRAÇÃO SUPABASE (Colunas exatas do schema + sanitização pública)
     async function initSupabase() {
       const badge = document.getElementById("supabase-connection-badge");
-      const statusText = document.getElementById("map-status-text");
 
       if (!AppConfig.supabaseAnonKey) {
         badge.className = "inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-100 text-amber-900 font-bold text-xs";
-        badge.textContent = "Modo Apresentação (Anon Key pendente no .env)";
-        updateMapStatus();
+        badge.textContent = "Modo Apresentação (Anon Key pendente no código)";
         return;
       }
 
       try {
         supabaseClient = window.supabase.createClient(AppConfig.supabaseUrl, AppConfig.supabaseAnonKey);
 
-        // Consulta respeitando estritamente as colunas verificadas e RLS público
         const { data, error } = await supabaseClient
           .from("entities")
-          .select("id, legal_name, trade_name, latitude, longitude, registration_status, public_profile_enabled, accepts_financial_donations")
+          .select("id, municipality_id, legal_name, trade_name, description, history, mission, address, neighborhood, postal_code, institutional_phone, institutional_email, website, accepts_financial_donations, accepts_physical_donations, registration_status, public_profile_enabled, latitude, longitude")
           .eq("public_profile_enabled", true);
 
         if (error) throw error;
 
         if (Array.isArray(data) && data.length > 0) {
-          // Mescla coordenadas reais retornadas pelo Supabase com os registros oficiais sem inventar dados
           data.forEach(remote => {
+            const lat = parseCoord(remote.latitude);
+            const lng = parseCoord(remote.longitude);
+            const cityLabel = AppConfig.municipalityMap[remote.municipality_id] || "Município cadastrado";
+            const cleanSummary = sanitizePublicText(remote.description);
+
+            const modalities = [];
+            if (remote.accepts_physical_donations) modalities.push("alimentos");
+            if (remote.accepts_financial_donations) modalities.push("financeira");
+            if (modalities.length === 0) modalities.push("alimentos");
+
             const match = VERIFIED_ENTITIES_BASE.find(local =>
-              local.legal_name.toLowerCase().includes((remote.legal_name || "").toLowerCase().slice(0, 15)) ||
-              (remote.trade_name && local.trade_name.toLowerCase().includes(remote.trade_name.toLowerCase().slice(0, 15)))
+              local.id === remote.id ||
+              (remote.legal_name && local.legal_name.toLowerCase().trim() === remote.legal_name.toLowerCase().trim())
             );
+
             if (match) {
-              match.supabase_id = remote.id;
+              match.id = remote.id;
+              match.municipality_id = remote.municipality_id;
               match.legal_name = remote.legal_name || match.legal_name;
-              match.trade_name = remote.trade_name || match.trade_name;
-              match.latitude = typeof remote.latitude === "number" ? remote.latitude : match.latitude;
-              match.longitude = typeof remote.longitude === "number" ? remote.longitude : match.longitude;
+              match.trade_name = remote.trade_name || remote.legal_name || match.trade_name;
+              match.city = cityLabel;
+              match.address = remote.address || match.address;
+              match.neighborhood = remote.neighborhood || match.neighborhood;
+              match.postal_code = remote.postal_code || match.postal_code;
+              match.institutional_phone = remote.institutional_phone || match.institutional_phone;
+              match.institutional_email = remote.institutional_email || match.institutional_email;
+              match.website = remote.website || match.website;
+              if (cleanSummary) match.summary = cleanSummary;
+              if (remote.history) match.history = remote.history;
+              if (remote.mission) match.mission = remote.mission;
+              if (lat !== null) match.latitude = lat;
+              if (lng !== null) match.longitude = lng;
               match.accepts_financial_donations = Boolean(remote.accepts_financial_donations);
+              match.accepts_physical_donations = Boolean(remote.accepts_physical_donations);
             } else {
               allEntities.unshift({
-                id: `sb-${remote.id}`,
-                supabase_id: remote.id,
+                id: remote.id,
+                municipality_id: remote.municipality_id,
                 isSimulation: false,
                 legal_name: remote.legal_name,
                 trade_name: remote.trade_name || remote.legal_name,
-                city: "Município cadastrado",
-                address: "Conforme registro público no Supabase",
-                latitude: typeof remote.latitude === "number" ? remote.latitude : null,
-                longitude: typeof remote.longitude === "number" ? remote.longitude : null,
+                city: cityLabel,
+                address: remote.address || "Conforme cadastro público",
+                neighborhood: remote.neighborhood || "",
+                postal_code: remote.postal_code || "",
+                institutional_phone: remote.institutional_phone || null,
+                institutional_email: remote.institutional_email || null,
+                website: remote.website || null,
+                latitude: lat,
+                longitude: lng,
                 registration_status: remote.registration_status,
                 public_profile_enabled: remote.public_profile_enabled,
                 accepts_financial_donations: Boolean(remote.accepts_financial_donations),
-                modalities: remote.accepts_financial_donations ? ["alimentos", "financeira"] : ["alimentos"],
-                photo: "https://www.santos.sp.gov.br/static/files_www/styles/newspagemodal/public/field/image/abrigo1.jpg",
-                summary: "Entidade habilitada no cadastro público da Rede Prato Solidário.",
-                history: "Registro sincronizado diretamente com o banco de dados institucional.",
-                mission: "Atuação socioassistencial vinculada à Rede Prato Solidário.",
+                accepts_physical_donations: Boolean(remote.accepts_physical_donations),
+                modalities,
+                photo: remote.municipality_id === 2
+                  ? "https://imagens.tecimob.com.br/media/f55ff559-b6ab-4ccd-bba7-bb95665cb8bd/sites/posts/1200x900/outside/868b61ee-669a-4a2a-a436-ee803f42c2a31689271117JObw.jpg"
+                  : "https://www.santos.sp.gov.br/static/files_www/styles/newspagemodal/public/field/image/abrigo1.jpg",
+                summary: cleanSummary || "Entidade habilitada no cadastro público da Rede Prato Solidário.",
+                history: remote.history || "Registro sincronizado com o banco de dados institucional.",
+                mission: remote.mission || "Atuação socioassistencial vinculada à Rede Prato Solidário.",
                 audience: "Comunidade atendida pela organização.",
                 indicators: "Conforme prestação de informações da entidade.",
                 needs: ["Consulte a entidade para necessidades atualizadas"]
@@ -1117,9 +1110,9 @@
         badge.className = "inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-brand-lightGreen text-brand-darkGreen font-bold text-xs";
         badge.textContent = "Conectado ao Supabase (Leitura Pública)";
       } catch (err) {
-        console.warn("Aviso na consulta pública ao Supabase:", err.message);
+        console.warn("Aviso na consulta pública ao Supabase:", err.message || err);
         badge.className = "inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-100 text-amber-900 font-bold text-xs";
-        badge.textContent = "Fallback Seguro Ativo (Sem exposição de erro interno)";
+        badge.textContent = "Base Institucional Carregada (RLS/Rede em fallback)";
       }
 
       renderEntities();
@@ -1159,24 +1152,27 @@
         !Number.isNaN(ent.longitude)
       );
 
+      const bounds = [];
+
       withCoords.forEach(ent => {
+        bounds.push([ent.latitude, ent.longitude]);
         const markerColor = ent.isSimulation ? "#eab308" : "#15803d";
         const icon = L.divIcon({
           className: "custom-pin",
-          html: `<div style="background:${markerColor};width:28px;height:28px;border-radius:9999px;border:3px solid #ffffff;box-shadow:0 4px 10px rgba(0,0,0,0.25);"></div>`,
+          html: `<div style="background:${markerColor};width:28px;height:28px;border-radius:9999px;border:3px solid #ffffff;box-shadow:0 4px 10px rgba(0,0,0,0.28);"></div>`,
           iconSize: [28, 28],
           iconAnchor: [14, 14]
         });
 
         const simBadge = ent.isSimulation
           ? `<span style="display:inline-block;background:#fef08a;color:#854d0e;font-weight:700;font-size:10px;padding:2px 6px;border-radius:6px;margin-bottom:4px;">DADOS FICTÍCIOS — SIMULAÇÃO</span><br/>`
-          : `<span style="display:inline-block;background:#dcfce7;color:#14532d;font-weight:700;font-size:10px;padding:2px 6px;border-radius:6px;margin-bottom:4px;">ENTIDADE CADASTRADA</span><br/>`;
+          : `<span style="display:inline-block;background:#dcfce7;color:#14532d;font-weight:700;font-size:10px;padding:2px 6px;border-radius:6px;margin-bottom:4px;">ENTIDADE REAL CADASTRADA</span><br/>`;
 
         const popupHtml = `
-          <div style="min-width:210px;font-family:Inter,sans-serif;">
+          <div style="min-width:220px;font-family:Inter,sans-serif;">
             ${simBadge}
             <strong style="font-size:14px;color:#0f172a;display:block;margin-top:2px;">${ent.trade_name}</strong>
-            <span style="font-size:12px;color:#475569;display:block;margin:3px 0 8px;">${ent.city}</span>
+            <span style="font-size:12px;color:#475569;display:block;margin:3px 0 8px;">${ent.address || ent.city}</span>
             <button type="button" onclick="openEntityProfile('${ent.id}')" style="background:#15803d;color:#fff;border:none;padding:6px 12px;border-radius:999px;font-size:12px;font-weight:700;cursor:pointer;">
               Ver perfil institucional
             </button>
@@ -1188,16 +1184,14 @@
           .addTo(markersLayer);
       });
 
-      updateMapStatus(withCoords.length, filtered.length);
-    }
+      if (bounds.length > 0) {
+        mapInstance.fitBounds(bounds, { padding: [45, 45], maxZoom: 13 });
+      }
 
-    function updateMapStatus(mappedCount = 0, totalFiltered = allEntities.length) {
-      const statusText = document.getElementById("map-status-text");
-      const unmappedReal = allEntities.filter(e => !e.isSimulation && (e.latitude === null || e.longitude === null)).length;
-      statusText.innerHTML = `Exibindo <strong>${mappedCount}</strong> marcador(es) com coordenadas válidas (de ${totalFiltered} entidade(s) filtrada(s)). ` +
-        (unmappedReal > 0
-          ? `<span class="text-slate-500">${unmappedReal} entidade(s) real(is) aguardam preenchimento de latitude/longitude no Supabase e não foram posicionadas arbitrariamente.</span>`
-          : "");
+      const realMapped = withCoords.filter(e => !e.isSimulation).length;
+      const simMapped = withCoords.filter(e => e.isSimulation).length;
+      document.getElementById("map-status-text").innerHTML =
+        `Exibindo <strong>${withCoords.length}</strong> marcador(es) no mapa: <strong>${realMapped} entidade(s) real(is)</strong> e <strong>${simMapped} simulação(ões)</strong>.`;
     }
 
     function focusCity(cityName) {
@@ -1207,7 +1201,7 @@
       }
     }
 
-    // 3. CATÁLOGO E PERFIL INDIVIDUAL DAS ENTIDADES (Seções E e F)
+    // 3. CATÁLOGO E PERFIL INDIVIDUAL
     function renderEntities() {
       const grid = document.getElementById("entities-grid");
       const list = allEntities.filter(ent => {
@@ -1236,7 +1230,7 @@
 
             <div class="p-6 flex-1 flex flex-col justify-between space-y-4">
               <div>
-                <p class="text-xs font-bold text-brand-green uppercase tracking-wide">${ent.city}</p>
+                <p class="text-xs font-bold text-brand-green uppercase tracking-wide">${ent.city}${ent.neighborhood ? ` • ${ent.neighborhood}` : ""}</p>
                 <h3 class="text-lg font-extrabold text-slate-900 mt-1 leading-snug">${ent.trade_name}</h3>
                 <p class="text-sm text-slate-600 mt-2.5 leading-relaxed line-clamp-3">${ent.summary}</p>
               </div>
@@ -1273,6 +1267,11 @@
         ? `<div class="bg-amber-100 border-b border-amber-200 px-6 py-2.5 text-xs font-extrabold text-amber-950 text-center">DADOS FICTÍCIOS — SIMULAÇÃO PARA APRESENTAÇÃO INSTITUCIONAL</div>`
         : `<div class="bg-brand-lightGreen border-b border-emerald-200 px-6 py-2.5 text-xs font-extrabold text-brand-darkGreen text-center">ORGANIZAÇÃO SOCIAL VERIFICADA — REDE PRATO SOLIDÁRIO</div>`;
 
+      const contactItems = [];
+      if (ent.institutional_phone) contactItems.push(`<span><strong>Telefone:</strong> ${ent.institutional_phone}</span>`);
+      if (ent.institutional_email) contactItems.push(`<span><strong>E-mail:</strong> ${ent.institutional_email}</span>`);
+      if (ent.website) contactItems.push(`<a href="${ent.website}" target="_blank" rel="noopener noreferrer" class="text-brand-green font-semibold hover:underline">Site oficial ↗</a>`);
+
       content.innerHTML = `
         ${alertBanner}
         <div class="relative h-56 bg-slate-200">
@@ -1285,12 +1284,13 @@
             <span class="text-xs font-bold uppercase tracking-wider text-brand-green">${ent.city}</span>
             <h3 id="profile-modal-title" class="text-2xl font-extrabold text-slate-900 mt-1">${ent.trade_name}</h3>
             <p class="text-xs text-slate-500 mt-1">Razão Social: ${ent.legal_name} • ${ent.address}</p>
+            ${contactItems.length > 0 ? `<div class="flex flex-wrap gap-4 text-xs text-slate-600 mt-2.5 pt-2.5 border-t border-slate-100">${contactItems.join("")}</div>` : ""}
           </div>
 
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
             <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/80">
               <h4 class="font-bold text-brand-darkGreen mb-1">História e Apresentação</h4>
-              <p class="text-slate-600 leading-relaxed">${ent.history}</p>
+              <p class="text-slate-600 leading-relaxed whitespace-pre-line">${ent.history}</p>
             </div>
             <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/80">
               <h4 class="font-bold text-brand-darkGreen mb-1">Missão e Atividades</h4>
@@ -1327,7 +1327,7 @@
       modal.classList.remove("hidden");
     }
 
-    // 4. CAMPANHAS DEMONSTRATIVAS (Seção G)
+    // 4. CAMPANHAS DEMONSTRATIVAS
     function renderCampaigns() {
       const grid = document.getElementById("campaigns-grid");
       grid.innerHTML = DEMONSTRATIVE_CAMPAIGNS.map(camp => `
@@ -1369,7 +1369,7 @@
       `).join("");
     }
 
-    // 5. FLUXO DE INTENÇÃO DE DOAÇÃO (Preparado para RPC create_donation_intention)
+    // 5. FLUXO DE INTENÇÃO DE DOAÇÃO
     function populateDonationEntitySelect() {
       const select = document.getElementById("donor-entity");
       select.innerHTML = allEntities.map(ent => `
@@ -1394,19 +1394,6 @@
       const entityId = document.getElementById("donor-entity").value;
       const entity = allEntities.find(item => item.id === entityId);
 
-      const payload = {
-        entity_id: entity?.supabase_id || entityId,
-        donor_name: document.getElementById("donor-name").value.trim(),
-        donor_document: document.getElementById("donor-document").value.trim(),
-        donor_phone: document.getElementById("donor-phone").value.trim(),
-        donor_email: document.getElementById("donor-email").value.trim(),
-        modality: document.getElementById("donor-modality").value,
-        intended_amount: Number(document.getElementById("donor-amount").value),
-        privacy_consent: document.getElementById("donor-consent").checked
-      };
-
-      // Gera protocolo local demonstrativo; quando a RPC create_donation_intention
-      // estiver habilitada para o perfil anônimo em produção, o bloco abaixo invocará supabaseClient.rpc(...)
       const demoProtocol = `RPS-DEMO-${new Date().getFullYear()}-${Math.floor(100000 + Math.random() * 900000)}`;
 
       protocolBox.innerHTML = `
@@ -1417,7 +1404,7 @@
       protocolBox.classList.remove("hidden");
     });
 
-    // 6. MODAIS INFORMATIVOS E NAVEGAÇÃO
+    // 6. MODAIS INFORMATIVOS
     function openInterestModal(type) {
       const title = document.getElementById("info-modal-title");
       const body = document.getElementById("info-modal-body");
@@ -1465,7 +1452,6 @@
       document.getElementById(id).classList.add("hidden");
     }
 
-    // Event Listeners de UI
     document.getElementById("mobile-menu-btn").addEventListener("click", function () {
       const menu = document.getElementById("mobile-menu");
       const isHidden = menu.classList.toggle("hidden");
@@ -1486,7 +1472,6 @@
     document.getElementById("filter-city").addEventListener("change", renderMapMarkers);
     document.getElementById("filter-modality").addEventListener("change", renderMapMarkers);
 
-    // Inicialização Geral
     document.addEventListener("DOMContentLoaded", () => {
       renderEntities();
       renderCampaigns();
